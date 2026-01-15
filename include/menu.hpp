@@ -1,5 +1,7 @@
 #pragma once
 
+#include "labels.hpp"
+#include "button.hpp"
 #include <iostream>
 #include <string>
 #include <SFML/Window.hpp>
@@ -8,20 +10,29 @@
 class menu
 {
   public:
-    menu();
+    menu(const menuType& t);
     ~menu() = default;
 
-    void run(int type);
+    actionType run();
 
-    
   private:
+    
+    menuType type;
+
+    std::string winLabel;
+
     static std::string resDir;
-    sf::RenderWindow menuWindow;
-    sf::RectangleShape menuBackground;
+
+    sf::Font font;
+    sf::Vector2f dims; //button dimensions
+
+    sf::RectangleShape background;
 
     sf::Sprite logo;
     sf::Texture logoTexture; 
     
     sf::Sprite gameOver;
     sf::Texture gameOverTexture;
+
+    std::vector<std::unique_ptr<button>> buttons;
 }; 
